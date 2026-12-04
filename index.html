@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>מורה פרטי AI למשפטים</title>
+<meta name="description" content="מורה פרטי AI לסטודנטים למשפטים: מלמד את הקורס שלכם כמו מורה, עונה על כל שאלה בכל שעה, וזוכר איפה אתם חלשים. במחיר חודשי שנמוך משיעור פרטי אחד.">
+<meta property="og:title" content="מורה פרטי AI למשפטים">
+<meta property="og:description" content="מלמד את הקורס שלכם כמו מורה, עונה בכל שעה, וזוכר איפה אתם חלשים. בפחות ממחיר של שיעור פרטי אחד.">
+<!-- החליפו לכתובת מלאה של תמונת השיתוף אחרי ההעלאה -->
+<meta property="og:image" content="og.png">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=David+Libre:wght@400;500;700&family=Gveret+Levin&family=Karantina:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --desk:#E6EAF1; --paper:#FCFCF9; --line:#E3EBF7; --margin:#F2B3BB;
+  --ink:#15171D; --ink-2:#555A67; --pen:#2146C7; --pen-2:#19379E; --wash:#E9EFFC;
+  --mark:#FFE74A; --red:#C4313E; --sheet:#FFFFFF;
+  --disp:"Karantina","Frank Ruhl Libre","David",serif;
+  --text:"David Libre","David","Frank Ruhl Libre",Georgia,serif;
+  --hand:"Gveret Levin","David Libre","David",cursive;
+  color-scheme:light; box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100%;background:var(--desk);color:var(--ink);font:400 18px/1.5 var(--text);-webkit-font-smoothing:antialiased;text-align:start}
+button,input,select{font:inherit;color:inherit}
+p{margin:0}
+:focus-visible{outline:2.5px solid var(--pen);outline-offset:3px}
+
+/* הדף כולו הוא עמוד במחברת: שורות, וקו שוליים מימין */
+.sheet{overflow-x:clip;max-width:760px;min-height:100vh;margin:0 auto;background-color:var(--paper);
+  background-image:linear-gradient(90deg,transparent calc(100% - 24px),var(--margin) calc(100% - 24px),var(--margin) calc(100% - 22.5px),transparent calc(100% - 22.5px)),repeating-linear-gradient(180deg,transparent 0 31px,var(--line) 31px 32px);
+  box-shadow:0 0 0 1px rgba(21,23,29,.06),0 30px 60px -40px rgba(21,23,29,.35)}
+.wrap{padding-right:max(38px,env(safe-area-inset-right,0px));padding-left:max(18px,env(safe-area-inset-left,0px))}
+@media (min-width:640px){.wrap{padding-right:64px;padding-left:44px}}
+
+#preview-banner{background:var(--ink);color:#fff;font-size:13.5px;line-height:1.4;text-align:center;padding:7px 14px}
+#preview-banner[hidden]{display:none}
+
+.top .wrap > div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-top:18px;font-size:15px;color:var(--ink-2)}
+.top b{font-weight:700;color:var(--ink)}
+
+.hero{padding:22px 0 72px}
+h1{margin:0;font:700 clamp(54px,14.4vw,104px)/.9 var(--disp);letter-spacing:.005em}
+h1 > span{display:block}
+.ul{position:relative;display:inline-block}
+.sq{position:absolute;right:-3%;bottom:-.1em;width:106%;height:.2em;color:var(--pen);overflow:visible}
+.sq path{fill:none;stroke:currentColor;stroke-width:5;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;animation:draw .7s .35s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.note{font:400 clamp(27px,7.2vw,38px)/1.12 var(--hand);color:var(--pen);transform:rotate(-1.6deg);transform-origin:100% 50%;margin:20px 0 12px;max-width:15em;opacity:0;animation:ink .5s .9s ease-out forwards}
+@keyframes ink{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.sq path{animation:none;stroke-dashoffset:0}.note{animation:none;opacity:1}.bar i{transition:none}}
+.hero .lead{color:var(--ink-2);font-size:17.5px;line-height:1.5;max-width:31em;margin-bottom:26px}
+.hero .lead b{color:var(--ink);font-weight:700}
+
+/* כרטיס השאלון: דף לבן שמונח על המחברת, עם דף נוסף מתחתיו */
+.stack{position:relative}
+.stack::before{content:"";position:absolute;inset:0;background:var(--sheet);border:1.5px solid var(--ink);border-radius:16px;transform:translate(-6px,7px)}
+.card{position:relative;background:var(--sheet);border:1.5px solid var(--ink);border-radius:16px;padding:22px 18px 22px}
+@media (min-width:640px){.card{padding:32px 34px 30px}}
+.prog{display:flex;justify-content:space-between;font-size:14.5px;color:var(--ink-2);margin-bottom:9px}
+.bar{height:4px;background:var(--wash);border-radius:2px;overflow:hidden;margin-bottom:22px}
+.bar i{display:block;height:100%;background:var(--pen);border-radius:2px;width:0;transition:width .25s}
+.q{font:700 clamp(31px,8vw,40px)/1.02 var(--disp);margin-bottom:10px;text-wrap:balance}
+.hint{color:var(--ink-2);font-size:15.5px;margin-bottom:10px}
+.hint:empty{display:none}
+
+.opts{display:grid}
+.opts.cols{grid-template-columns:1fr 1fr;column-gap:20px}
+@media (max-width:520px){.opts.cols{grid-template-columns:1fr}}
+.opt{display:grid;grid-template-columns:1.25em 1fr 24px;gap:8px;align-items:center;width:100%;min-height:52px;padding:11px 2px;border:0;border-bottom:1px solid var(--line);background:none;text-align:start;cursor:pointer;font-size:18.5px;line-height:1.3}
+.opts > .opt:last-child{border-bottom:0}
+.opt .let{font:700 25px/1 var(--disp);color:var(--pen)}
+.opt .tx{padding:.08em .35em;margin:0 -.35em;border-radius:.5em .2em .6em .25em;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-color .12s}
+.opt:hover .tx{background:var(--wash)}
+.opt > span:last-child{width:22px;height:22px;justify-self:end;border-radius:6px;background:center/18px 18px no-repeat}
+.opt.multi > span:last-child{border:1.5px solid var(--ink)}
+.opt[aria-pressed="true"] .tx{background:var(--mark);font-weight:500}
+.opt[aria-pressed="true"] > span:last-child{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232146C7' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 13.5 9.5 19 20 5.5'/%3E%3C/svg%3E")}
+
+.field{width:100%;min-height:52px;padding:11px 14px;border:1.5px solid var(--ink);border-radius:12px;background:#fff;font-size:17px}
+.field:focus{outline:2.5px solid var(--pen);outline-offset:1px}
+select.field{appearance:none;-webkit-appearance:none;padding-left:42px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2315171D' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:left 14px center}
+label.lbl{display:block;font-weight:700;font-size:16px;margin:0 0 6px}
+.field + .lbl{margin-top:16px}
+.check{display:flex;gap:12px;align-items:flex-start;margin:20px 0 4px;font-size:16.5px;line-height:1.4}
+.check input{width:21px;height:21px;flex:none;margin:2px 0 0;accent-color:var(--pen)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:14px;border:1.5px solid var(--pen);background:var(--pen);color:#fff;font-weight:700;font-size:18px;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--pen-2);border-color:var(--pen-2)}
+.btn.outline{background:#fff;color:var(--ink);border-color:var(--ink)}
+.btn.outline:hover{background:var(--wash)}
+.btn[disabled]{opacity:.55;cursor:default}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:22px;flex-wrap:wrap}
+.navl{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.link{background:none;border:0;color:var(--ink-2);font-size:16px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:8px 0}
+.link:hover{color:var(--ink)}
+.err{color:var(--red);font-size:15.5px;margin-top:12px;font-weight:700}
+.err:empty{display:none}
+
+.end h3{margin:0 0 8px;font:700 clamp(40px,10vw,54px)/.95 var(--disp)}
+.end p{color:var(--ink-2);margin-bottom:18px}
+.share{display:flex;flex-wrap:wrap;gap:10px}
+.fine{display:block;margin-top:14px;font-size:14px;color:var(--ink-2)}
+
+.pitch p{margin-bottom:14px}
+.pitch p b{font-weight:700}
+.pitch .what{list-style:none;margin:0 0 18px;padding:0;counter-reset:w}
+.pitch .what li{display:grid;grid-template-columns:1.3em 1fr;gap:8px;counter-increment:w;padding:11px 0;border-bottom:1px solid var(--line);line-height:1.42}
+.pitch .what li:first-child{border-top:1px solid var(--line)}
+.pitch .what li::before{content:counter(w);font:700 34px/.9 var(--disp);color:var(--pen)}
+.pitch .labels{display:flex;flex-wrap:wrap;gap:6px 14px;margin:-4px 0 22px;font-size:15.5px}
+.pitch .lab{display:inline-flex;align-items:center;gap:7px}
+.pitch .lab::before{content:"";width:12px;height:12px;border:1.5px solid var(--ink);border-radius:3px}
+.pitch .lab.mark::before{background:var(--mark)}
+.pitch .lab.pen{color:var(--red)}
+.pitch .lab.pen::before{border-color:var(--red)}
+
+/* נסו בעצמכם: עמוד מסיכום, לוחצים על שורה והמורה מסביר */
+.try{margin:6px 0 24px}
+.try-h{font:400 30px/1.05 var(--hand);color:var(--pen);transform:rotate(-1.2deg);transform-origin:100% 50%;margin-bottom:2px}
+.try-s{font-size:15.5px;color:var(--ink-2);margin-bottom:10px}
+.nb{border:1.5px solid var(--ink);border-radius:14px;overflow:hidden;background-color:var(--paper);background-image:linear-gradient(90deg,transparent calc(100% - 17px),var(--margin) calc(100% - 17px),var(--margin) calc(100% - 15.5px),transparent calc(100% - 15.5px))}
+.nb-t{display:flex;justify-content:space-between;gap:10px;padding:8px 28px 7px 12px;font-size:13.5px;color:var(--ink-2);border-bottom:1px solid var(--line)}
+.ln{display:block;width:100%;text-align:start;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 28px 12px 12px;font-size:17.5px;line-height:1.4;cursor:pointer}
+.ln:last-of-type{border-bottom:0}
+.ln .tx{padding:.08em .3em;margin:0 -.3em;border-radius:.5em .2em .6em .25em;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-color .12s}
+.ln:hover .tx{background:var(--wash)}
+.ln[aria-pressed="true"] .tx{background:var(--mark)}
+.ans{margin-top:12px;padding:14px 14px 16px;background:var(--wash);border-radius:14px}
+.ans b.who{display:block;font:400 23px/1 var(--hand);color:var(--pen);margin-bottom:4px}
+.ans p{margin:0 0 10px;line-height:1.45}
+.ans .srcl{display:inline-block;font-size:14px;color:var(--ink-2);background:#fff;border-radius:6px;padding:1px 8px;margin-bottom:12px}
+.ans .ck{font-weight:700;margin-bottom:8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media (max-width:420px){.two{grid-template-columns:1fr}}
+.two button{min-height:48px;padding:8px 12px;background:#fff;border:1.5px solid var(--ink);border-radius:12px;font-size:16.5px;line-height:1.25;cursor:pointer}
+.two button:hover:not([disabled]){background:var(--paper)}
+.two button[disabled]{cursor:default;opacity:.55}
+.two button.pick{opacity:1;border-color:var(--pen);box-shadow:inset 0 0 0 1.5px var(--pen)}
+.verdict{margin-top:10px;padding-top:10px;border-top:1px solid #fff}
+.verdict p:last-child{margin-bottom:0}
+.memo{font:400 22px/1.15 var(--hand);color:var(--pen)}
+
+.emailonly{margin:38px 0 0;color:var(--ink-2);font-size:17px}
+.emailonly > div:first-child b{display:block;font:400 30px/1.1 var(--hand);color:var(--pen);transform:rotate(-1.2deg);transform-origin:100% 50%;margin-bottom:4px}
+.emailonly form{display:flex;gap:10px;margin-top:12px}
+.emailonly .field{flex:1;min-width:0}
+.emailonly .ok{color:var(--ink);font-weight:700;margin-top:10px}
+@media (max-width:520px){.emailonly form{flex-direction:column}}
+.hidden{display:none !important}
+
+.how{list-style:none;margin:0 0 30px;padding:0;counter-reset:h;display:grid;gap:0;max-width:33em}
+.how li{display:grid;grid-template-columns:1.2em 1fr;column-gap:10px;counter-increment:h;padding:9px 0;line-height:1.42}
+.how li::before{content:counter(h);grid-row:1 / span 2;font:700 40px/.85 var(--disp);color:var(--pen)}
+.how b{font-weight:700}
+.hero .lead{margin-bottom:18px}
+.plan{font-weight:700;font-size:16.5px;margin-bottom:12px}
+.svbox{margin-top:40px}
+.svbox h2{font:400 31px/1.08 var(--hand);color:var(--pen);transform:rotate(-1.2deg);transform-origin:100% 50%;margin:0 0 6px}
+.svbox p{color:var(--ink-2);max-width:31em;margin-bottom:14px;line-height:1.45}
+.svbox[hidden]{display:none}
+.note{margin:16px 0 8px}
+.hero .lead{font-size:18px;margin-bottom:22px}
+.price .abt{font:700 clamp(24px,6.4vw,30px)/1 var(--disp);color:var(--ink-2);padding-bottom:.12em}
+.howsec{margin-top:48px}
+.meet{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.tutor{flex:none;width:92px;height:92px;color:var(--pen)}
+.meet p{font:400 29px/1.1 var(--hand);color:var(--pen);transform:rotate(-1.2deg)}
+.howsec .how{margin-bottom:0}
+.qa{border-top:1.5px solid var(--ink);margin-top:10px}
+.qa details{border-bottom:1px solid var(--line)}
+.qa details:last-child{border-bottom:1.5px solid var(--ink)}
+.qa summary{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 0;cursor:pointer;list-style:none;font:700 27px/1.05 var(--disp)}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:"+";flex:none;font:700 30px/1 var(--disp);color:var(--pen)}
+.qa details[open] summary::after{content:"–"}
+.qa p{color:var(--ink-2);line-height:1.5;margin:0 0 16px;max-width:32em}
+/* כרטיס ההצעה */
+.price{display:flex;align-items:flex-end;gap:10px;margin:2px 0 4px}
+.price .num{font:700 clamp(92px,26vw,128px)/.78 var(--disp)}
+.price .cur{font:700 clamp(30px,8vw,38px)/1 var(--disp);padding-bottom:.08em}
+.cmp{color:var(--ink-2);font-size:16.5px;line-height:1.4;margin:10px 0 14px}
+.cmp s{text-decoration-color:var(--red);text-decoration-thickness:2px}
+.inc{list-style:none;margin:0 0 16px;padding:0;border-top:1px solid var(--line)}
+.inc li{display:grid;grid-template-columns:24px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);line-height:1.4}
+.inc li::before{content:"";width:22px;height:22px;margin-top:2px;background:center/20px 20px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232146C7' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 13.5 9.5 19 20 5.5'/%3E%3C/svg%3E")}
+.inc b{font-weight:700}
+.btn.big{width:100%;min-height:68px;flex-direction:column;gap:2px;font-size:21px;padding:10px 18px;text-align:center;line-height:1.15}
+.btn.big small{font-size:15px;font-weight:400;opacity:.95}
+.under{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px}
+.under .fine{margin:0}
+.h2{font:700 clamp(38px,10vw,50px)/.95 var(--disp);margin:0 0 8px;text-wrap:balance}
+.sub{color:var(--ink-2);margin-bottom:18px;line-height:1.45}
+.qlbl{font-weight:700;font-size:16px;margin:18px 0 2px}
+.faq{margin-top:44px}
+.faq h2{font:400 32px/1.05 var(--hand);color:var(--pen);transform:rotate(-1.2deg);transform-origin:100% 50%;margin:0 0 6px}
+.faq dl{margin:0}
+.faq dt{font:700 28px/1.05 var(--disp);margin-top:20px}
+.faq dd{margin:6px 0 0;color:var(--ink-2);line-height:1.5;max-width:32em}
+</style>
+</head>
+<body>
+<div class="sheet">
+<div id="preview-banner" hidden>תצוגה מקדימה: הלחיצות וההרשמות עדיין לא נשמרות. אחרי החיבור ל-Supabase הן נשמרות אוטומטית.</div>
+
+<header class="top">
+  <div class="wrap"><div><b>לסטודנטים למשפטים</b><span>נפתח בקרוב</span></div></div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <h1><span>מורה פרטי AI</span><span><span class="ul">למשפטים.<svg class="sq" viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 9C30 3 52 13 80 7s50-4 80 1 30 2 37-3"/></svg></span></span></h1>
+    <p class="note">זמין גם בשתיים בלילה.</p>
+    <p class="lead">אפליקציה שמלמדת אתכם את החומר של הקורס, אחד על אחד, כמו מורה פרטי.</p>
+
+    <div class="stack"><div class="card" id="card" aria-live="polite"></div></div>
+
+    <div class="svbox" id="svbox">
+      <h2>עוד לא החלטתם? עזרו לנו בדקה.</h2>
+      <p>6 שאלות בלחיצה, בלי אימייל ובלי התחייבות. גם אם זה לא בשבילכם, התשובות שלכם יקבעו אם ואיך נבנה את זה.</p>
+      <button type="button" class="btn outline" id="svgo">לענות על השאלון</button>
+    </div>
+
+    <section class="howsec">
+      <div class="meet">
+        <svg class="tutor" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 117c2-22 20-30 38-30s36 8 38 30"/><circle cx="60" cy="52" r="28"/><path d="M33 46c3-22 46-27 54-2"/><path d="M41 35c8 4 20 3 30-5"/><circle cx="49" cy="55" r="8.5"/><circle cx="71" cy="55" r="8.5"/><path d="M57.500 55h5M40.500 54l-7-3M79.500 54l7-3M50 70c6 6 14 6 20 0"/></g><circle cx="49" cy="55" r="1.800" fill="currentColor"/><circle cx="71" cy="55" r="1.800" fill="currentColor"/></svg>
+        <p>נעים מאוד, אני המורה שלכם. ככה זה עובד:</p>
+      </div>
+      <ol class="how">
+        <li><b>מעלים את החומר של הקורס.</b> סיכומים, מצגות, או צילום של המחברת.</li>
+        <li><b>אני לומד את הקורס שלכם,</b> ובונה ממנו שיעורים קצרים, נושא אחרי נושא.</li>
+        <li><b>לומדים יחד, אחד על אחד.</b> אני מסביר, אתם שואלים מה שרוצים, ואני בודק שהבנתם.</li>
+      </ol>
+    </section>
+
+    <div class="faq">
+      <h2>שאלות שבטח יש לכם</h2>
+      <div class="qa">
+        <details><summary>מה זה בעצם מורה פרטי AI?</summary><p>אפליקציה שמלמדת אתכם את החומר של הקורס, אחד על אחד: מסבירה נושא, עונה על השאלות שלכם, שואלת אתכם בחזרה, וחוזרת על מה שלא הבנתם. כמו שיעור פרטי, רק בטלפון ובכל שעה.</p></details>
+        <details><summary>איך הוא מכיר את הקורס שלי?</summary><p>אתם מעלים את הסיכומים, המצגות או צילומים של המחברת. מזה הוא לומד מה נלמד אצלכם, באיזה סדר ובאילו מונחים, ומלמד לפי זה.</p></details>
+        <details><summary>כמה זה מדויק?</summary><p>דיוק הוא כל העניין במשפטים, ולכן המורה נבנה אחרת מצ׳אט כללי: הוא לומד את הקורס שלכם מהחומר שלכם, ועובד מול החקיקה והפסיקה בישראל.</p></details>
+        <details><summary>במה זה שונה מ-ChatGPT?</summary><p>ChatGPT לא מכיר את הקורס שלכם ולא זוכר אתכם. המורה יודע מה לומדים אצלכם בקורס, מלמד לפי זה, בודק שהבנתם, וחוזר לבד למה שלא ישב.</p></details>
+        <details><summary>מה אפשר לשאול אותו?</summary><p>כל מה שהייתם שואלים מורה פרטי: שיסביר נושא מההתחלה, שייתן דוגמה, שיפתור איתכם קייס, או שיבחן אתכם לפני מבחן.</p></details>
+        <details><summary>לאילו קורסים זה מתאים?</summary><p>לכל קורס בתואר שיש לכם ממנו חומר: חוזים, נזיקין, עונשין, חוקתי, קניין וכל השאר.</p></details>
+        <details><summary>זה גם לחזרה למבחנים?</summary><p>כן. מבחנים אמריקאיים, שאלות פתוחות, כרטיסיות ותוכנית עד תאריך המבחן, שנבנית ממה שעוד חלש אצלכם.</p></details>
+        <details><summary>מה כולל המחיר?</summary><p>את המורה הפרטי לכל הקורסים שלכם. המחיר שמוצג הוא המחיר המתוכנן, והמחיר הסופי ייקבע בהשקה. לשם השוואה, שיעור פרטי אחד עולה בערך 150 ₪.</p></details>
+        <details><summary>אם אני לוחץ ״אני רוצה להצטרף״, אני משלם?</summary><p>לא. האפליקציה עוד לא נפתחה. הלחיצה שומרת לכם מקום, ונכתוב לכם כשאפשר יהיה להתחיל.</p></details>
+        <details><summary>מתי זה נפתח?</summary><p>אנחנו בודקים עכשיו אם יש מספיק סטודנטים שרוצים מורה כזה. מי ששומר מקום ישמע ראשון.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+</div>
+
+<script>
+/* ===== הגדרות ===== */
+const CONFIG = {
+  SUPABASE_URL: 'https://nxivhacyigpxzotufgge.supabase.co',       // למשל: https://abcdefgh.supabase.co
+  SUPABASE_ANON_KEY: 'sb_publishable_YOn-Mmo2Z7QIIFrPchCv2A_1cCjba76',  // המפתח הציבורי (anon / publishable)
+  TABLE: 'lexmentor_offer',
+  PRICE: 79,              // המחיר החודשי שמוצג. אפשר לבדוק מחיר אחר בלי לשנות קוד: להוסיף לקישור ?p=59 או ?p=99
+  LESSON: 150             // מחיר שיעור פרטי להשוואה
+};
+/* ================== */
+
+const LIVE = !!(CONFIG.SUPABASE_URL && CONFIG.SUPABASE_ANON_KEY);
+const QS = new URLSearchParams(location.search);
+const SRC = (QS.get('src') || '').slice(0, 40);
+const PRICES = [39, 49, 59, 69, 79, 89, 99, 119, 129, 149];
+const PRICE = PRICES.includes(+QS.get('p')) ? +QS.get('p') : CONFIG.PRICE;
+document.getElementById('preview-banner').hidden = LIVE;
+
+let SESSION = '';
+try {
+  SESSION = sessionStorage.getItem('lm_session') || '';
+  if (!SESSION) { SESSION = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : (Math.random().toString(36).slice(2) + Date.now().toString(36)); sessionStorage.setItem('lm_session', SESSION); }
+} catch (e) { SESSION = Math.random().toString(36).slice(2) + Date.now().toString(36); }
+const base = () => ({ session: SESSION, source: SRC || null, price: PRICE, user_agent: navigator.userAgent.slice(0, 200) });
+
+async function send(row){
+  if (!LIVE) { await new Promise(r => setTimeout(r, 350)); return true; }
+  try {
+    const r = await fetch(CONFIG.SUPABASE_URL.replace(/\/$/, '') + '/rest/v1/' + CONFIG.TABLE, {
+      method: 'POST', keepalive: true,
+      headers: { 'apikey': CONFIG.SUPABASE_ANON_KEY, 'Authorization': 'Bearer ' + CONFIG.SUPABASE_ANON_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+      body: JSON.stringify(row)
+    });
+    return r.ok;
+  } catch (e) { return false; }
+}
+/* אירועי משפך: פעם אחת לכל ביקור */
+function track(kind, extra){
+  if (!LIVE) return;
+  try { const k = 'lm_ev_' + kind; if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, '1'); } catch (e) {}
+  send(Object.assign({ kind }, base(), extra || {}));
+}
+track('view');
+
+const card = document.getElementById('card');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const validEmail = e => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
+const LETTERS = 'אבגדהוזח';
+
+const STATUS = ['שנה א׳','שנה ב׳','שנה ג׳','שנה ד׳ ומעלה','בוגר/ת או מתמחה','לא לומד/ת משפטים'];
+const WHY = ['לא סומך/ת על AI במשפטים','ChatGPT מספיק לי','כבר יש לי אפליקציית לימוד עם AI','יקר לי מדי','לא צריך/ה מורה פרטי','סיבה אחרת'];
+/* השאלון: אותו שאלון לכולם, גם למי שרוצה להצטרף, גם למי שלא, וגם למי שרק רוצה לענות */
+const SV = [
+  { id:'status', q:'איפה אתם בלימודים?', opts:STATUS, exit:'לא לומד/ת משפטים' },
+  { id:'tutor_use', q:'לקחתם שיעור פרטי או מרתון במהלך התואר?', opts:['כן, כמה פעמים','פעם או פעמיים','רציתי, אבל זה יקר לי מדי','לא הייתי צריך/ה'] },
+  { id:'stuck_help', q:'בפעם האחרונה שלא הבנתם משהו בחומר, מה עשיתם בסוף?', opts:['שאלתי מרצה או מתרגל','שאלתי חבר/ה לקורס','שיעור פרטי או מרתון','שאלתי ChatGPT או AI אחר','חיפשתי לבד עד שהבנתי','נשארתי בלי להבין'] },
+  { id:'pains', q:'מה הכי קשה לכם בלימודים?', hint:'בחרו עד 2', multi:true, max:2, exclusive:'אין לי בעיה מיוחדת',
+    opts:['לא מבין/ה את החומר לעומק','אין את מי לשאול כשנתקעים','יותר מדי חומר, לא ברור מה חשוב','קשה להתמיד לאורך הסמסטר','קשה לזכור פסיקה וסעיפים','לא יודע/ת איך לכתוב תשובה לקייס','אין לי בעיה מיוחדת'] },
+  { id:'hook', q:'מה הכי חשוב לכם במורה פרטי AI?', opts:['שהוא מדויק','שהוא מכיר את הקורס שלי','שהוא עונה בכל שעה','שהוא זוכר איפה אני חלש/ה','שהוא מכין אותי למבחן','שאפשר לדבר איתו בקול','שום דבר, זה לא מעניין אותי'] },
+  { id:'wtp', q:'כמה הגיוני בעיניכם לשלם בחודש על מורה כזה?', opts:['לא הייתי משלם/ת','עד 29 ₪','30 עד 59 ₪','60 עד 99 ₪','100 עד 149 ₪','150 ₪ ומעלה'] }
+];
+const S = { step: QS.get('q') === '1' ? 'sv' : 'offer', path: QS.get('q') === '1' ? 'survey' : null, i:0, a:{} };
+const svBox = document.getElementById('svbox');
+
+function optsHTML(id, list, multi){
+  const cur = S.a[id];
+  return `<div class="opts" data-q="${id}">` + list.map((o, k) => { const on = multi ? (cur || []).includes(o) : cur === o;
+    return `<button type="button" class="opt${multi ? ' multi' : ''}" data-v="${esc(o)}" aria-pressed="${on}"><span class="let" aria-hidden="true">${LETTERS[k]}</span><span><span class="tx">${esc(o)}</span></span><span></span></button>`; }).join('') + `</div>`;
+}
+function shareHTML(){ return `<div class="share"><button type="button" class="btn" id="share">שתפו עם חברים לקורס</button><button type="button" class="btn outline" id="copy">העתיקו קישור</button></div><span class="fine" id="copied"></span>`; }
+
+function render(){
+  if (svBox) svBox.hidden = S.step !== 'offer';
+  if (S.step === 'offer') {
+    card.innerHTML = `
+      <div class="plan">מנוי חודשי, לכל הקורסים שלכם</div>
+      <div class="price"><span class="abt">בערך</span><span class="num">${PRICE}</span><span class="cur">₪ לחודש</span></div>
+      <p class="cmp">פחות ממחיר של שיעור פרטי אחד (בערך ${CONFIG.LESSON} ₪). המחיר הסופי ייקבע בהשקה.</p>
+      <ul class="inc">
+        <li><b>עונה על כל שאלה, בכל שעה</b></li>
+        <li><b>מלמד את הקורס שלכם, ובודק שהבנתם</b></li>
+        <li><b>זוכר איפה אתם חלשים, ומכין למבחן</b></li>
+      </ul>
+      <button type="button" class="btn big" id="want"><span>אני רוצה להצטרף</span><small>עכשיו רק שומרים מקום, בלי תשלום</small></button>
+      <div class="under"><span></span><button type="button" class="link" id="nope">לא בשבילי</button></div>`;
+  } else if (S.step === 'join') {
+    card.innerHTML = `
+      <h2 class="h2">עוד לא פתחנו.</h2>
+      <p class="sub">אנחנו בודקים אם יש מספיק סטודנטים שרוצים מורה כזה. השאירו אימייל, ותהיו הראשונים לקבל גישה כשזה נפתח.</p>
+      <label class="lbl" for="email">אימייל</label><input class="field" id="email" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com" value="${esc(S.a.email || '')}">
+      <label class="check"><input type="checkbox" id="call" ${S.a.call_ok ? 'checked' : ''}><span>אפשר לדבר איתי 15 דקות על איך אני לומד/ת</span></label>
+      <div class="err" id="err"></div>
+      <div class="nav"><button type="button" class="link" id="back">חזרה</button><button type="button" class="btn" id="save">שמרו לי מקום</button></div>`;
+  } else if (S.step === 'why') {
+    card.innerHTML = `
+      <h2 class="h2">מה הסיבה?</h2>
+      <p class="sub">זה עוזר לנו מאוד. אחריה עוד ${SV.length} שאלות קצרות, בלחיצה.</p>
+      ${optsHTML('reason', WHY)}
+      <div class="nav"><button type="button" class="link" id="back">חזרה</button><span></span></div>`;
+  } else if (S.step === 'sv') {
+    const q = SV[S.i], pct = Math.round(S.i / SV.length * 100);
+    card.innerHTML = `
+      <div class="prog"><span>שאלה ${S.i + 1} מתוך ${SV.length}</span><span>${S.i === 0 ? 'דקה אחת, בלי אימייל' : pct + '%'}</span></div>
+      <div class="bar"><i style="width:${pct}%"></i></div>
+      <div class="q">${esc(q.q)}</div><div class="hint">${q.hint ? esc(q.hint) : ''}</div>
+      ${optsHTML(q.id, q.opts, q.multi)}
+      <div class="err" id="err"></div>
+      <div class="nav">${S.i > 0 || S.path === 'survey' ? '<button type="button" class="link" id="svback">חזרה</button>' : '<span></span>'}${q.multi ? '<button type="button" class="btn" id="svnext">המשך</button>' : ''}</div>`;
+  } else if (S.step === 'mail') {
+    card.innerHTML = `
+      <h2 class="h2">תודה. זה עוזר לנו.</h2>
+      <p class="sub">רוצים שנעדכן אתכם אם זה ייפתח? לא חובה.</p>
+      <label class="lbl" for="email2">אימייל</label><input class="field" id="email2" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com">
+      <div class="err" id="err"></div>
+      <div class="nav"><button type="button" class="link" id="skipmail">לא תודה, סיימתי</button><button type="button" class="btn" id="savemail">עדכנו אותי</button></div>`;
+  } else if (S.step === 'out') {
+    card.innerHTML = `<div class="end"><h3>תודה!</h3><p>השאלון מיועד לסטודנטים למשפטים, אז נעצור כאן. מכירים מישהו שלומד? שלחו לו.</p>${shareHTML()}</div>`;
+  } else {
+    const signed = S.step === 'done';
+    card.innerHTML = `<div class="end"><h3>${signed ? 'שמרנו לכם מקום.' : 'תודה. זה עוזר לנו.'}</h3>
+      <p>${signed ? 'נכתוב לכם ברגע שזה נפתח. מכירים עוד סטודנטים למשפטים? שלחו להם.' : 'מכירים עוד סטודנטים למשפטים? דקה שלהם תעזור לנו מאוד.'}</p>${shareHTML()}</div>`;
+  }
+}
+function go(step){ S.step = step; render(); const r = card.getBoundingClientRect(); if (r.top < 0 || r.top > innerHeight * .6) card.scrollIntoView({ block:'start' }); }
+function setErr(m){ const e = document.getElementById('err'); if (e) e.textContent = m; }
+function startSurvey(){ S.i = 0; go('sv'); track('survey_start', { path: S.path }); }
+async function finishSurvey(){
+  const a = S.a;
+  await send(Object.assign({ kind:'survey' }, base(), { path: S.path, status: a.status || null, tutor_use: a.tutor_use || null, stuck_help: a.stuck_help || null,
+    pains: a.pains || [], hook: a.hook || null, wtp: a.wtp || null, reason: a.reason || null, email: S.path === 'join' ? (a.email || null) : null, call_ok: !!a.call_ok }));
+  go(S.path === 'join' ? 'done' : 'mail');
+}
+function svAdvance(){ if (S.i < SV.length - 1) { S.i++; go('sv'); } else finishSurvey(); }
+async function copyLink(url){
+  try { await navigator.clipboard.writeText(url); document.getElementById('copied').textContent = 'הקישור הועתק'; }
+  catch (e) { document.getElementById('copied').textContent = url; }
+}
+
+if (svBox) svBox.addEventListener('click', e => { if (e.target.closest('#svgo')) { track('survey_click'); S.path = 'survey'; startSurvey(); } });
+card.addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'want') { track('cta'); S.path = 'join'; go('join'); return; }
+  if (b.id === 'nope') { track('decline_click'); S.path = 'decline'; go('why'); return; }
+  if (b.id === 'back') { const m = document.getElementById('email'); if (m) S.a.email = m.value.trim(); go('offer'); return; }
+  if (b.id === 'svback') { if (S.i > 0) { S.i--; go('sv'); } else go('offer'); return; }
+  if (b.id === 'svnext') { const q = SV[S.i]; if (!(S.a[q.id] || []).length) { setErr('בחרו לפחות אפשרות אחת'); return; } svAdvance(); return; }
+  if (b.classList.contains('opt')) {
+    const id = b.parentElement.dataset.q, v = b.dataset.v;
+    if (id === 'reason') { S.a.reason = v; render(); await send(Object.assign({ kind:'decline' }, base(), { reason: v })); startSurvey(); return; }
+    const q = SV[S.i];
+    if (q.multi) {
+      let sel = new Set(S.a[id] || []);
+      if (sel.has(v)) sel.delete(v);
+      else if (q.exclusive && v === q.exclusive) sel = new Set([v]);
+      else { if (q.exclusive) sel.delete(q.exclusive); if (q.max && sel.size >= q.max) { setErr(`אפשר לבחור עד ${q.max}`); return; } sel.add(v); }
+      S.a[id] = [...sel]; render(); return;
+    }
+    S.a[id] = v; render();
+    if (q.exit && v === q.exit) { await send(Object.assign({ kind:'screened_out' }, base(), { path: S.path, status: v })); go('out'); return; }
+    setTimeout(svAdvance, 170); return;
+  }
+  if (b.id === 'save') {
+    const email = (document.getElementById('email').value || '').trim().slice(0, 160); S.a.email = email; S.a.call_ok = document.getElementById('call').checked;
+    if (!validEmail(email)) { setErr('כדי לשמור מקום צריך אימייל תקין'); return; }
+    b.disabled = true; b.textContent = 'שומר...';
+    const ok = await send(Object.assign({ kind:'lead' }, base(), { path:'join', email, call_ok: !!S.a.call_ok }));
+    if (!ok) { b.disabled = false; b.textContent = 'שמרו לי מקום'; setErr('לא הצלחנו לשמור. בדקו חיבור ונסו שוב.'); return; }
+    startSurvey(); return;
+  }
+  if (b.id === 'skipmail') { go('declined'); return; }
+  if (b.id === 'savemail') {
+    const email = (document.getElementById('email2').value || '').trim().slice(0, 160);
+    if (!validEmail(email)) { setErr('האימייל לא נראה תקין'); return; }
+    b.disabled = true; await send(Object.assign({ kind:'lead_update' }, base(), { path: S.path, email })); go('declined'); return;
+  }
+  const url = location.origin + location.pathname + '?src=share' + (QS.get('p') ? '&p=' + PRICE : '');
+  if (b.id === 'share') { if (navigator.share) { try { await navigator.share({ title:'מורה פרטי AI למשפטים', text:'מורה פרטי AI לסטודנטים למשפטים, שמכיר את הקורס שלכם.', url }); } catch (e2) {} } else copyLink(url); }
+  if (b.id === 'copy') copyLink(url);
+});
+card.addEventListener('keydown', e => { if (e.key !== 'Enter') return; const t = e.target.id === 'email' ? 'save' : e.target.id === 'email2' ? 'savemail' : ''; const s = t && document.getElementById(t); if (s) s.click(); });
+
+render();
+if (S.step === 'sv') track('survey_start', { path:'survey' });
+</script>
+</body>
+</html>
