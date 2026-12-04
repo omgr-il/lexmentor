@@ -361,7 +361,7 @@ function render(){
   } else if (S.step === 'sv') {
     const q = SV[S.i], pct = Math.round(S.i / SV.length * 100);
     card.innerHTML = `
-      <div class="prog"><span>שאלה ${S.i + 1} מתוך ${SV.length}</span><span>${S.i === 0 ? 'דקה אחת, בלי אימייל' : pct + '%'}</span></div>
+      <div class="prog"><span>שאלה ${S.i + 1} מתוך ${SV.length}</span><span>${S.i === 0 ? (S.path === 'join' ? 'עוד דקה אחת וסיימנו' : 'דקה אחת, בלי אימייל') : pct + '%'}</span></div>
       <div class="bar"><i style="width:${pct}%"></i></div>
       <div class="q">${esc(q.q)}</div><div class="hint">${q.hint ? esc(q.hint) : ''}</div>
       ${optsHTML(q.id, q.opts, q.multi)}
