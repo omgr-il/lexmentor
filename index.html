@@ -303,6 +303,34 @@ function track(kind, extra){
 }
 track('view');
 
+/* מדידת מעורבות: זמן בדף, עומק גלילה ושאלות שנפתחו. כל אבן דרך נשלחת פעם אחת לביקור */
+function engage(detail){
+  if (!LIVE) return;
+  try { const k = 'lm_en_' + detail; if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, '1'); } catch (e) {}
+  send(Object.assign({ kind: 'engage', detail }, base()));
+}
+(function(){
+  let secs = 0;
+  const T = [10, 30, 60, 120];
+  setInterval(() => {
+    if (document.visibilityState !== 'visible') return;
+    secs++;
+    if (T.includes(secs)) engage('t' + secs);
+  }, 1000);
+  const S = [25, 50, 75, 100];
+  let maxPct = 0;
+  const onScroll = () => {
+    const h = document.documentElement.scrollHeight;
+    const pct = h ? Math.round((window.scrollY + window.innerHeight) / h * 100) : 0;
+    if (pct <= maxPct) return;
+    maxPct = pct;
+    S.forEach(m => { if (pct >= (m === 100 ? 97 : m)) engage('s' + m); });
+  };
+  let moved = false;
+  window.addEventListener('scroll', () => { moved = true; onScroll(); }, { passive: true });
+  document.querySelectorAll('.qa details').forEach((d, i) => d.addEventListener('toggle', () => { if (d.open) engage('faq' + (i + 1)); }));
+})();
+
 const card = document.getElementById('card');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const validEmail = e => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
