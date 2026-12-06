@@ -304,10 +304,10 @@ function track(kind, extra){
 track('view');
 
 /* מדידת מעורבות: זמן בדף, עומק גלילה ושאלות שנפתחו. כל אבן דרך נשלחת פעם אחת לביקור */
-function engage(detail){
+function engage(detail, extra){
   if (!LIVE) return;
   try { const k = 'lm_en_' + detail; if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, '1'); } catch (e) {}
-  send(Object.assign({ kind: 'engage', detail }, base()));
+  send(Object.assign({ kind: 'engage', detail }, base(), extra || {}));
 }
 (function(){
   let secs = 0;
@@ -419,7 +419,11 @@ async function finishSurvey(){
     pains: a.pains || [], hook: a.hook || null, wtp: a.wtp || null, reason: a.reason || null, email: S.path === 'join' ? (a.email || null) : null, call_ok: !!a.call_ok }));
   go(S.path === 'join' ? 'done' : 'mail');
 }
-function svAdvance(){ if (S.i < SV.length - 1) { S.i++; go('sv'); } else finishSurvey(); }
+function svAdvance(){
+  /* רושמים כל שאלה שנענתה, עם התשובה, כדי לדעת איפה נוטשים וגם לשמור תשובות של מי שלא סיים */
+  const q = SV[S.i]; if (q) engage('q' + (S.i + 1), { path: S.path, [q.id]: S.a[q.id] });
+  if (S.i < SV.length - 1) { S.i++; go('sv'); } else finishSurvey();
+}
 async function copyLink(url){
   try { await navigator.clipboard.writeText(url); document.getElementById('copied').textContent = 'הקישור הועתק'; }
   catch (e) { document.getElementById('copied').textContent = url; }
